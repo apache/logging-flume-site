@@ -19,8 +19,10 @@
 
 *Current Release*
 
-The current stable release is xref:flume-spring-boot/releases/2.0.0.adoc[Apache Flume Sprinb Boot Version 2.0.0].
+The current stable release is xref:flume-spring-boot/releases/2.1.0.adoc[Apache Flume Spring Boot Version 2.1.0].
 
-2.0.0
+2.1.0
 
 *Previous Releases*
+
+2.0.0

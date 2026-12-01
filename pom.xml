@@ -21,15 +21,15 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <parent>
-    <groupId>org.apache</groupId>
-    <artifactId>apache</artifactId>
-    <version>21</version>
+    <groupId>org.apache.logging</groupId>
+    <artifactId>logging-parent</artifactId>
+    <version>12.1.1</version>
   </parent>
 
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.apache.flume</groupId>
   <artifactId>flume-site</artifactId>
-  <version>1.0.1-SNAPSHOT</version>
+  <version>2.0.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>Apache Flume Site</name>
 
@@ -130,9 +130,9 @@
   </distributionManagement>
 
   <properties>
-    <site.deploy.url>scp://people.apache.org/www/maven.apache.org/</site.deploy.url>
-    <site.output>${project.build.directory}/site</site.output>
-    <sphinx.plugin.version>1.0.2</sphinx.plugin.version>
+    <log4j.changelog.skip>true</log4j.changelog.skip>
+    <rat.skip>true</rat.skip>
+    <spotless.skip>true</spotless.skip>
   </properties>
 
   <pluginRepositories>
@@ -175,61 +175,24 @@
 
   <build>
     <plugins>
+      <!-- Copy `src/site/static` contents to `target/site` -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-resources-plugin</artifactId>
-        <version>3.2.0</version>
         <executions>
           <execution>
-            <id>copy-resources</id>
-            <!-- here the phase you need -->
-            <phase>pre-site</phase>
+            <id>copy-site-static</id>
+            <phase>site</phase>
             <goals>
               <goal>copy-resources</goal>
             </goals>
             <configuration>
-              <outputDirectory>${project.reporting.outputDirectory}</outputDirectory>
+              <outputDirectory>${project.build.directory}/site</outputDirectory>
               <resources>
                 <resource>
-                  <directory>${basedir}/source/filtered-resources</directory>
-                  <filtering>true</filtering>
+                  <directory>${project.basedir}/src/site/static</directory>
                 </resource>
               </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>copy-site</id>
-            <!-- here the phase you need -->
-            <phase>install</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${basedir}/content</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${project.build.directory}/site</directory>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.tomdz.maven</groupId>
-        <artifactId>sphinx-maven-plugin</artifactId>
-        <version>${sphinx.plugin.version}</version>
-        <inherited>false</inherited>
-        <executions>
-          <execution>
-            <id>site</id>
-            <phase>process-sources</phase>
-            <goals>
-              <goal>generate</goal>
-            </goals>
-            <configuration>
-              <sourceDirectory>${basedir}/source/sphinx</sourceDirectory>
             </configuration>
           </execution>
         </executions>
@@ -253,129 +216,4 @@
 
     </plugins>
   </build>
-
-  <reporting>
-    <excludeDefaults>true</excludeDefaults>
-    <outputDirectory>${site.output}</outputDirectory>
-    <plugins>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-project-info-reports-plugin</artifactId>
-        <reportSets>
-          <reportSet>
-            <reports>
-            </reports>
-          </reportSet>
-        </reportSets>
-      </plugin>
-      <plugin>
-        <groupId>org.tomdz.maven</groupId>
-        <artifactId>sphinx-maven-plugin</artifactId>
-        <version>${sphinx.plugin.version}</version>
-        <inherited>false</inherited>
-        <configuration>
-          <sourceDirectory>${basedir}/source/sphinx</sourceDirectory>
-        </configuration>
-      </plugin>
-    </plugins>
-  </reporting>
-
-  <profiles>
-    <profile>
-      <id>pdf</id>
-      <activation>
-        <property>
-          <!--name>pdf.skip</name-->
-          <name>pdf.exec</name>
-        </property>
-      </activation>
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-site-plugin</artifactId>
-            <version>3.3</version>
-            <configuration>
-              <siteDirectory>${basedir}/content</siteDirectory>
-            </configuration>
-            <dependencies>
-            </dependencies>
-            <executions>
-              <execution>
-                <id>site-doc</id>
-                <phase>package</phase>
-                <goals>
-                  <goal>site</goal>
-                </goals>
-              </execution>
-            </executions>
-          </plugin>
-        </plugins>
-      </build>
-
-      <reporting>
-        <excludeDefaults>true</excludeDefaults>
-        <outputDirectory>${project.build.directory}/pdf</outputDirectory>
-        <plugins>
-          <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-project-info-reports-plugin</artifactId>
-            <reportSets>
-              <reportSet>
-                <reports>
-                </reports>
-              </reportSet>
-            </reportSets>
-          </plugin>
-          <plugin>
-            <groupId>org.tomdz.maven</groupId>
-            <artifactId>sphinx-maven-plugin</artifactId>
-            <inherited>false</inherited>
-            <configuration>
-              <builder>pdf</builder>
-              <sourceDirectory>${basedir}/content/sphinx</sourceDirectory>
-            </configuration>
-          </plugin>
-        </plugins>
-      </reporting>
-    </profile>
-    <profile>
-      <id>linkcheck</id>
-      <activation>
-        <property>
-          <!--name>linkcheck.skip</name-->
-          <name>linkcheck.exec</name>
-        </property>
-      </activation>
-      <reporting>
-        <plugins>
-          <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-linkcheck-plugin</artifactId>
-            <version>1.0</version>
-            <configuration>
-              <excludedLinks>
-                <excludedLink>**/archetype/*</excludedLink>
-                <excludedLink>**/ant-tasks/*</excludedLink>
-                <excludedLink>**/doxia/*</excludedLink>
-                <excludedLink>**/jxr/*</excludedLink>
-                <excludedLink>**/maven-1.x/*</excludedLink>
-                <excludedLink>**/mercury/*</excludedLink>
-                <excludedLink>**/scm/*</excludedLink>
-                <excludedLink>**/shared/*</excludedLink>
-                <excludedLink>**/skins/*</excludedLink>
-                <excludedLink>**/surefire/*</excludedLink>
-                <excludedLink>**/wagon/*</excludedLink>
-                <excludedLink>**/plugins/maven-*</excludedLink>
-                <excludedLink>**/ref/*</excludedLink>
-                <excludedLink>**/maven-model/*</excludedLink>
-                <excludedLink>**/maven-settings/*</excludedLink>
-                <excludedLink>irc://*</excludedLink>
-              </excludedLinks>
-            </configuration>
-          </plugin>
-        </plugins>
-      </reporting>
-    </profile>
-  </profiles>
 </project>

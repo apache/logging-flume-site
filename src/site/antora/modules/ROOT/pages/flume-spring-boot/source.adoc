@@ -31,7 +31,7 @@ The following is a link to the online source repository.
 The source can be checked out anonymously from git with this command::
 
 ....
-$ git clone https://github.com/apache/flume-spring-boot.git
+$ git clone https://github.com/apache/logging-flume-spring-boot.git
 ....
 
 *Developer Access*
@@ -39,7 +39,7 @@ $ git clone https://github.com/apache/flume-spring-boot.git
 Everyone can access the Git repository via HTTP, but Committers must clone the git repository via HTTPS.:
 
 ....
-$ git clone git@github.com:apache/flume-spring-boot.git
+$ git clone git@github.com:apache/logging-flume-spring-boot.git
 ....
 
 Committers should first commit the patch to trunk on your local repo:
