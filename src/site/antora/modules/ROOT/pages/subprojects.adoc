@@ -20,4 +20,8 @@
 Apache Flume has companion projects that provide extra functionality such as Channels, Sources, and Sinks as well as
 ways to integrate with third party functionality.
 
-flume-spring-boot/index
+* xref:flume-jms/index.adoc[Flume JMS] - the JMS Source, which reads messages from a JMS queue or topic.
+* xref:flume-kafka/index.adoc[Flume Kafka] - the Kafka Source, Sink and Channel.
+* xref:flume-mongodb/index.adoc[Flume MongoDB] - the MongoDB Sink.
+* xref:flume-rpc/index.adoc[Flume RPC] - the Avro and Thrift clients, Sources and Sinks, the Spooling Directory Source and the Embedded Agent.
+* xref:flume-spring-boot/index.adoc[Flume Spring Boot] - runs Apache Flume as a Spring Boot application.
