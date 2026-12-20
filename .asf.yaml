@@ -3,12 +3,3 @@ notifications:
   issues:       notifications@logging.apache.org
   pullrequests: notifications@logging.apache.org
   jira_options: link label worklog
-
-staging:
-  profile: ~
-  whoami: main-site-stg-out
-  subdir: content/flume
-
-publish:
-  whoami: main-site-pro-out
-  subdir: content/flume
