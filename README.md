@@ -1,19 +1,23 @@
-# README.md
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements.  See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to you under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License.  You may obtain a copy of the License at
 
-Publishing the Apache Flume web site requires:
+     http://www.apache.org/licenses/LICENSE-2.0
 
-1. Clone https://github.com/apache/flume-site into a local directory.
-2. Check out the asf-staging branch.
-3. Perform any updates that are required.
-4. In the root directory run `mvn package`.
-5. Open your browser to point to *local directory*/target/site/index.html and review the site.
-6. When the changes look ok run `mvn pre-site install`.
-7. Perform `git add` on the affected files and `git commit`.
-8. Perform `git push`.
-9. After a few minutes review https://flume.staged.apache.org and make sure the appropriate changes are present.
-10. Once the site has been approved checkout the asf-site branch.
-11. Perform `git rebase asf-staging` followed by `git push`.
-12. After a few minutes verify that https://flume.apache.org has the correct changes.
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
 
-Further information regarding what to edit in the site during a release may be found at 
-[How to Release - Update the Web Site](https://cwiki.apache.org/confluence/display/FLUME/How+to+Release#HowtoRelease-Updatethewebsite).
+# Apache Flume website
+
+This repository contains the archive of the Apache Flume 1.x website, in `src/site/static/1.x`.
+Flume 1.x is no longer supported, so the archive only receives fixes.
+
+The Flume 2.x websites are published directly from the repositories of Flume and its sub-projects, e.g. [`logging-flume`](https://github.com/apache/logging-flume).
