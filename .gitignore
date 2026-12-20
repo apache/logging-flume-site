@@ -1,8 +1,4 @@
-# Antora / Node build artifacts
-/node_modules/
-package-lock.json
-
-# Build output (Antora site + Maven/Sphinx)
+# Build output
 /target/
 
 # OS / IDE cruft
