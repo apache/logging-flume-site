@@ -1,16 +1,14 @@
-notifications:
-  commits:      commits@logging.apache.org
-  issues:       notifications@logging.apache.org
-  pullrequests: notifications@logging.apache.org
-  jira_options: link label worklog
-
-staging:
-  profile: ~
-  whoami: main-site-stg-out
-  subdir: content/flume
-
 publish:
   hostname: flume.apache.org
-  whoami: asf-site
+  whoami: main-site-pro-out
+  subdir: content
 
-# Random value to trigger update: 20814
+
+# INFRA cannot handle change sets bigger than a certain size: https://the-asf.slack.com/archives/CBX4TSBQ8/p1709724983391709
+# This file will be used to push a small commit to help the INFRA to recover.
+#
+# Random values to cause a change:
+#
+# - Seed: 31596
+# - Commit ID: 0b9019271f39fb64a614b7bcfaf43581ff6201ed
+# - Timestamp: 2026-12-20T20:35:27Z
