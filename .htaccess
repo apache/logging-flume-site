@@ -15,8 +15,8 @@
 # limitations under the License.
 #
 
-# Sends `/` to the website of the latest release line.
-# The rule is anchored, so that it does not apply to `/1.x/` and `/2.x/`.
-# 302, since the target changes with the next major version.
+# Sends `/` to the Flume 1.x website, until the Flume 2.x website is published here.
+# The rule is anchored, so that it does not apply to `/1.x/`.
+# 302, since the target will change to `/2.x/index.html`.
 RewriteEngine On
-RewriteRule ^(index(\.html)?)?$ /2.x/index.html [R=302,L]
+RewriteRule ^(index(\.html)?)?$ /1.x/index.html [R=302,L]
