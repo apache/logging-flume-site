@@ -17,14 +17,14 @@ limitations under the License.
 
 # Apache Flume website
 
-This repository contains the home page of `flume.apache.org`, in `src/site/antora`, and the archive of the Apache Flume 1.x website, in `src/site/static/1.x`.
+This repository contains the archive of the Apache Flume 1.x website, in `src/site/static/1.x`.
 Flume 1.x is no longer supported, so the archive only receives fixes.
 
 The Flume 2.x websites are published directly from the repositories of Flume and its sub-projects, e.g. [`logging-flume`](https://github.com/apache/logging-flume).
 
 ## Building
 
-The website is built like the [Logging Services website](https://github.com/apache/logging-site):
+The website is built with the same workflows as the [Logging Services website](https://github.com/apache/logging-site), but has no Antora content: Maven only copies the static files.
 
 ```shell
 ./mvnw site

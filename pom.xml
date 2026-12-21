@@ -34,6 +34,8 @@
 
     <properties>
         <log4j.changelog.skip>true</log4j.changelog.skip>
+        <!-- The website is made of static files only: no Antora, no Maven site -->
+        <maven.site.skip>true</maven.site.skip>
         <rat.skip>true</rat.skip>
         <spotless.skip>true</spotless.skip>
     </properties>
