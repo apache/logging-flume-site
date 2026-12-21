@@ -21,3 +21,18 @@ This repository contains the archive of the Apache Flume 1.x website, in `src/si
 Flume 1.x is no longer supported, so the archive only receives fixes.
 
 The Flume 2.x websites are published directly from the repositories of Flume and its sub-projects, e.g. [`logging-flume`](https://github.com/apache/logging-flume).
+
+## Building
+
+The website is built with the same workflows as the [Logging Services website](https://github.com/apache/logging-site), but has no Antora content: Maven only copies the static files.
+
+```shell
+./mvnw site
+```
+
+The result is in `target/site`.
+
+## Publishing
+
+The `deploy-site` workflow stages the website of `main` to `logging-flume.staged.apache.org`.
+Pushing to `main-site-pro` publishes it to `flume.apache.org`.
